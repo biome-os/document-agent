@@ -549,6 +549,11 @@ class OrchestratorClient:
                 self._extractor.update_settings(self._common_settings)
                 logger.info("Settings push received — extractor updated")
 
+            elif msg_type == "agent_restart":
+                logger.info("Restart requested by orchestrator — shutting down for restart")
+                import sys
+                asyncio.get_event_loop().call_later(1.0, lambda: sys.exit(0))
+
             elif msg_type == "error":
                 err = msg.get("payload", {})
                 orig_id = err.get("original_message_id")
